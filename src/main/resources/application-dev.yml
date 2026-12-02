@@ -1,0 +1,160 @@
+server:
+  address: 0.0.0.0
+  port: 9007
+  compression:
+    enabled: true
+  servlet:
+    context-path: /api
+    application-display-name: TARS-API
+  http2:
+    enabled: false
+  ssl:
+    enabled: false
+    protocol: TLS
+
+spring:
+  application:
+    name: TARS
+    group: API
+    version: 4.0.0
+  main:
+    allow-bean-definition-overriding: true
+  jackson:
+    default-property-inclusion: non-null
+    time-zone: Asia/Kolkata
+    date-format: yyyy-MM-dd HH:mm:ss
+    serialization:
+      fail-on-empty-beans: false
+      indent-output: true
+
+  mvc:
+    format:
+      date: yyyy-MM-dd
+      date-time: yyyy-MM-dd HH:mm:ss
+      time: HH:mm:ss 
+    apiversion:
+      use:
+        path-segment: 0
+      default: 1
+      detect-supported: true
+  threads:
+    virtual:
+      enabled: true
+
+  batch:
+    job:
+      enabled: true
+    jdbc:
+      initialize-schema: never
+       
+#Database configuration
+  jpa:
+    open-in-view: false
+    properties:
+      hibernate:
+        jdbc:
+          time-zone: UTC+05:30
+          batch-size: 1000
+          default-batch-fetch-size: 100
+          batch-versioned-data: true
+        order-insert: true
+        order-update: true
+        generate-statistics: true
+        
+    show-sql: true
+    hibernate:
+      ddl-auto: update
+  datasource:
+    url: jdbc:mariadb://localhost:3306/tars?createDatabaseIfNotExist=true&autoReconnect=true&rewriteBatchedStatements=true&useCursorFetch=true
+    username: ${DEF_DB_USERNAME:root}
+    password: ${DEF_DB_PASSWORD:aabmatica@12345}
+    driver-class-name: org.mariadb.jdbc.Driver
+    hikari:
+      data-source-properties:
+        defaultFetchSize: 5000
+
+#Oauth/Authorization server configuration
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          jwk-set-uri: https://${KC_HTTP_HOST_WEB:localhost}:${KC_PORT:8443}/realms/tars-client/protocol/openid-connect/certs
+          issuer-uri: https://${KC_HTTP_HOST_WEB:localhost}:${KC_PORT:8443}/realms/tars-client
+   
+
+#Mail configuration    
+  mail:
+    host: smtp.gmail.com
+    port: 587
+    username: aabdeveloper@gmail.com
+    password: ctkicsdtqewzvqbj
+    properties: 
+      mail: 
+        smtp: 
+          auth: true
+          starttls:
+            enable: true
+            required: true
+#Logging configuration
+logging:      
+  level:
+    org: 
+      springframework:
+        cache: debug
+        expression: trace
+        data:
+          redis: debug
+      hibernate: 
+        SQL: debug
+        engine: 
+          jdbc: 
+            batch:
+              internal: debug
+#        orm: 
+#          jdbc: 
+#            bind: trace
+    root: info
+    '[org.springframework]': info
+    '[com.traffsys]': debug
+    '[com.traffsys.*]': debug
+    '[com.traffsys.security.filter.IpWhitelistFilter]': trace
+#  file:
+#    name: logs/api.log
+#  pattern:
+#    console: "%d{yyyy-MM-dd HH:mm:ss} - %msg%n"
+#    file: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+
+#Actuator configuration
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
+  endpoint:
+    health:
+      show-details: always
+#SWEGGER documentation 
+springdoc:
+  api-docs:
+    path: /v1/docs
+  swagger-ui:
+    path: /v1/ui/api.html
+    
+#APPLICATION SPECIFIC SETTING
+app:
+  rate: 
+    limit-per-min: 300
+  staging: true
+  property:
+    source-name: appProperties # for loading configuration from Database
+  storage: 
+    base-path: .
+    evidence-path: ${app.storage.base-path}/ETMCS-DIR/Web-Dir/Tars
+  config-directory: ./ETMCS-DIR/config/
+  config-file: ./ETMCS-DIR/config/api-conf.properties
+  media:
+    base-dir: /opt
+    writer:
+      pool-size: 16         # tune per disk throughput
+      queue-capacity: 20000 # back-pressure
+      max-retries: 5

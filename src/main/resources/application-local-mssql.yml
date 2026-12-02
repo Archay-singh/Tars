@@ -1,0 +1,185 @@
+server:
+  address: ${SERVER_ADD:0.0.0.0}
+  port: 9002
+  compression:
+    enabled: true
+  servlet:
+    context-path: /api
+    application-display-name: TARS-API
+  http2:
+    enabled: false
+  ssl:
+    enabled: false
+    protocol: TLSv1.3
+    bundle: ssllab
+  tomcat:
+    max-connections: 500
+    threads:
+      max: 500
+      min-spare: 20
+    accept-count: 700
+
+spring:
+  aop:
+    auto: true
+
+  application:
+    name: TARS
+    group: API
+    version: 4.0.0
+
+  main:
+    allow-bean-definition-overriding: true
+
+  jackson:
+    time-zone: Asia/Kolkata
+    date-format: yyyy-MM-dd HH:mm:ss
+    serialization:
+      fail-on-empty-beans: false
+      indent-output: true
+
+  web:
+    resources:
+      static-locations:
+        - ./ETMCS-DIR/Web-Dir/Tars/
+    error:
+      whitelabel:
+        enabled: false
+
+  mvc:
+    format:
+      date: yyyy-MM-dd
+      date-time: yyyy-MM-dd HH:mm:ss
+      time: HH:mm:ss
+    apiversion:
+      use:
+        path-segment: 0
+      default: 1
+      detect-supported: true
+
+  threads:
+    virtual:
+      enabled: true
+
+  jpa:
+    properties:
+      hibernate:
+        globally_quoted_identifiers: true
+        dialect: org.hibernate.dialect.SQLServerDialect
+        jdbc:
+          time-zone: Asia/Kolkata
+          fetch-size: 5000
+          batch-size: 5000
+          batch-versioned-data: true
+        order-insert: true
+        order-update: true
+        generate-statistics: false
+    show-sql: false
+    hibernate:
+      ddl-auto: update
+      naming:
+        physical-strategy: org.hibernate.boot.model.naming.PhysicalNamingStrategySnakeCaseImpl
+
+  datasource:
+    url: jdbc:sqlserver://localhost:1433;databaseName=tars;encrypt=false;trustServerCertificate=true
+    username: ${DEF_DB_USERNAME:sa}
+    password: ${DEF_DB_PASSWORD:aabmatica@12345}
+    driver-class-name: com.microsoft.sqlserver.jdbc.SQLServerDriver
+    hikari:
+      data-source-properties:
+        defaultFetchSize: 5000
+
+  jdbc:
+    template:
+      fetch-size: 5000
+
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          jwk-set-uri: http://localhost:9009/realms/tars-client/protocol/openid-connect/certs
+
+  mail:
+    host: smtp.gmail.com
+    port: 587
+    username: aabdeveloper@gmail.com
+    password: ctkicsdtqewzvqbj
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+            required: true
+
+logging:
+  logback:
+    rollingpolicy:
+      max-file-size: 300MB
+      max-history: 30
+      total-size-cap: 10GB
+  level:
+    root: info
+    '[org.springframework]': info
+    '[com.traffsys]': debug
+    '[com.traffsys.nic]': debug
+    '[com.traffsys.net]': debug
+    '[com.traffsys.notification]': error
+    '[com.traffsys.config.WebClientConfig]': debug
+    '[com.traffsys.vahan.DelhiVahanClient]': error
+    '[com.traffsys.serviceimpl.ViolationServiceImpl]': error
+    '[com.traffsys.security.filter.IpWhitelistFilter]': error
+    '[com.traffsys.serviceimpl.ViolationWriterService]': error
+    '[com.traffsys.security.KeycloakJwtAuthenticationConverter]': error
+    '[org.hibernate.boot.model.naming]': trace
+    '[org.springframework.boot.autoconfigure.orm.jpa]': debug
+    '[org.hibernate.tool.schema]': debug
+    '[org.hibernate.SQL]': debug
+    '[org.hibernate.orm.jdbc.bind]': trace
+  file:
+    name: ./ETMCS-DIR/log/Api-Anpr/api.log
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} [${spring.application.name}] [${spring.application.group}] [%thread] [%-5level] [%logger{36}] - %msg%n"
+    file: "%d{yyyy-MM-dd HH:mm:ss} [%-5level] [%logger{36}] - %msg%n"
+
+management:
+  server:
+    port: 9008
+  endpoints:
+    web:
+      base-path: /mgmt
+      exposure:
+        include: "*"
+  endpoint:
+    health:
+      show-details: always
+
+springdoc:
+  api-docs:
+    enabled: false
+    path: /v1/docs
+  swagger-ui:
+    enabled: false
+    path: /v1/ui/api.html
+
+app:
+  scheduler:
+    nic:
+      challan-cron: "0 0/10 * * * *"
+      enabled: false
+  rate:
+    limit-per-min: 50000
+  staging: false
+  property:
+    source-name: appProperties
+  storage:
+    base-path: .
+    evidence-path: ${app.storage.base-path}/ETMCS-DIR/Web-Dir/Tars
+  config-directory: ./ETMCS-DIR/config/
+  config-file: ./ETMCS-DIR/config/api-conf.properties
+  media:
+    base-dir: /work
+    writer:
+      pool-size: 32
+      queue-capacity: 20000
+      max-retries: 5

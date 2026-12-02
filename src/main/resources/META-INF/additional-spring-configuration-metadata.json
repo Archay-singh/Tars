@@ -1,0 +1,77 @@
+{"properties": [
+  {
+    "name": "springdoc.api-docs.path",
+    "type": "java.lang.String",
+    "description": "A description for 'springdoc.api-docs.path'"
+  },
+  {
+    "name": "springdoc.swagger-ui.path",
+    "type": "java.lang.String",
+    "description": "A description for 'springdoc.swagger-ui.path'"
+  },
+  {
+    "name": "app.staging",
+    "type": "java.lang.String",
+    "description": "A description for 'app.staging'"
+  },
+  {
+    "name": "app.media.writer.pool-size",
+    "type": "java.lang.String",
+    "description": "A description for 'app.media.writer.pool-size'"
+  },
+  {
+    "name": "app.media.writer.max-retries",
+    "type": "java.lang.String",
+    "description": "A description for 'app.media.writer.max-retries'"
+  },
+  {
+    "name": "app.rate.limit-per-min",
+    "type": "java.lang.String",
+    "description": "A description for 'app.rate.limit-per-min'"
+  },
+  {
+    "name": "app.property.source-name",
+    "type": "java.lang.String",
+    "description": "A description for 'app.property.source-name'"
+  },
+  {
+    "name": "app.storage.base-path",
+    "type": "java.lang.String",
+    "description": "A description for 'app.storage.base-path'"
+  },
+  {
+    "name": "app.storage.evidence-path",
+    "type": "java.lang.String",
+    "description": "A description for 'app.storage.evidence-path'"
+  },
+  {
+    "name": "app.config-directory",
+    "type": "java.lang.String",
+    "description": "A description for 'app.config-directory'"
+  },
+  {
+    "name": "app.config-file",
+    "type": "java.lang.String",
+    "description": "A description for 'app.config-file'"
+  },
+  {
+    "name": "app.media.base-dir",
+    "type": "java.lang.String",
+    "description": "A description for 'app.media.base-dir'"
+  },
+  {
+    "name": "app.media.writer.queue-capacity",
+    "type": "java.lang.String",
+    "description": "A description for 'app.media.writer.queue-capacity'"
+  },
+  {
+    "name": "management.endpoint.health.show-details",
+    "type": "java.lang.String",
+    "description": "A description for 'management.endpoint.health.show-details'"
+  },
+  {
+    "name": "management.endpoints.web.exposure.include",
+    "type": "java.lang.String",
+    "description": "A description for 'management.endpoints.web.exposure.include'"
+  }
+]}
